@@ -11,7 +11,7 @@
     <form>
         <textarea name="content" style="width: 100%;height: 10rem;resize: none;"></textarea>
     </form>
-    <div class="result"></div>
+    <div class="result" style="cursor: pointer;"></div>
     <script>
         const form = document.querySelector('form');
         const textarea = form.querySelector('textarea');
@@ -22,6 +22,31 @@
             const convertedContent = content.replace(/\n/g, '<br>');
             resultDiv.innerHTML = convertedContent;
         });
+
+        resultDiv.addEventListener('click', () => {
+            const range = document.createRange();
+            range.selectNodeContents(resultDiv);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                alert('Content copied to clipboard!');
+            } catch (err) {
+                alert('Failed to copy content.');
+            }
+            selection.removeAllRanges();
+        });
+
+
+ //export const copyFunc = (copyref, message) => {
+//     copyref.current.select();
+//     copyref.current.setSelectionRange(0, 99999); // For mobile devices
+
+//     navigator.clipboard.writeText(copyref);
+
+//     alert(message)
+// };
     </script>
 </body>
 
