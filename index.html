@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Converter</title>
+</head>
+
+<body>
+    <form>
+        <textarea name="content" style="width: 100%;height: 10rem;resize: none;"></textarea>
+    </form>
+    <div class="result"></div>
+    <script>
+        const form = document.querySelector('form');
+        const textarea = form.querySelector('textarea');
+        const resultDiv = document.querySelector('.result');
+        textarea.addEventListener('input', () => {
+            const content = textarea.value;
+            // Simple conversion: replace line breaks with <br> tags
+            const convertedContent = content.replace(/\n/g, '<br>');
+            resultDiv.innerHTML = convertedContent;
+        });
+    </script>
+</body>
+
+</html>
